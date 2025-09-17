@@ -1,0 +1,7 @@
+{
+  "dependencies": [
+    "cryptopp",
+    "fmt",
+    "curl"
+  ]
+}
