@@ -1,4 +1,4 @@
-﻿# CMakeList.txt : CMake project for helloworld, include source and define
+﻿# CMakeList.txt : CMake project for torrent-handshake, include source and define
 # project specific logic here.
 #
 cmake_minimum_required (VERSION 3.8)
@@ -9,21 +9,20 @@ if (POLICY CMP0141)
   set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<IF:$<AND:$<C_COMPILER_ID:MSVC>,$<CXX_COMPILER_ID:MSVC>>,$<$<CONFIG:Debug,RelWithDebInfo>:EditAndContinue>,$<$<CONFIG:Debug,RelWithDebInfo>:ProgramDatabase>>")
 endif()
 
-project ("helloworld")
+project ("torrent-handshake")
 
-find_package(fmt CONFIG REQUIRED)
 find_package(cryptopp CONFIG REQUIRED)
 find_package(CURL CONFIG REQUIRED)
 
-# Add source to this project's executable.
-add_executable (helloworld "helloworld.cpp" "helloworld.h" "bencode.cpp" "bencode.h" "torrent.h" "torrent.cpp"  "logger.h" "peer.h" "peer.cpp" "network.h")
 
-target_link_libraries(helloworld PRIVATE fmt::fmt)
-target_link_libraries(helloworld PRIVATE cryptopp::cryptopp)
-target_link_libraries(helloworld PRIVATE CURL::libcurl)
+# Add source to this project's executable.
+add_executable (torrent-handshake "main.cpp" "bencode.cpp" "bencode.h" "torrent.h" "torrent.cpp"  "logger.h" "peer.h" "peer.cpp" "network.h" "network.cpp" "report.h" "report.cpp" "udp_tracker.h" "udp_tracker.cpp")
+
+target_link_libraries(torrent-handshake PRIVATE cryptopp::cryptopp)
+target_link_libraries(torrent-handshake PRIVATE CURL::libcurl)
 
 if (CMAKE_VERSION VERSION_GREATER 3.12)
-  set_property(TARGET helloworld PROPERTY CXX_STANDARD 20)
+  set_property(TARGET torrent-handshake PROPERTY CXX_STANDARD 20)
 endif()
 
 # TODO: Add tests and install targets if needed.

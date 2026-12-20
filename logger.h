@@ -3,6 +3,7 @@
 
 #include <iostream>	
 #include <time.h>
+#include <WinSock2.h>
 #include <Windows.h>
 #include <sstream>
 #include <string>
@@ -62,9 +63,9 @@ private:
 	{
 		hFile = CreateFileA
 		(
-			"C:/Users/User/Desktop/logfile.txt",
+			"torrent-handshake.log",
 			GENERIC_READ | GENERIC_WRITE,
-			0,
+			FILE_SHARE_READ,
 			NULL,
 			OPEN_ALWAYS,
 			FILE_ATTRIBUTE_NORMAL,
@@ -73,7 +74,7 @@ private:
 
 		if (hFile == INVALID_HANDLE_VALUE)
 		{
-			std::cout << "Failed to create a log file." << std::endl;
+			std::cout << "Failed to create a log file, error: " << GetLastError() << std::endl;
 		}
 	}
 	std::string GetTypeName(LogType type)

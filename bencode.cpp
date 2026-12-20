@@ -89,6 +89,8 @@ std::string Parser::GetSHA1oIHash()
 {
 	CryptoPP::SHA1 SHA1;
 	std::string msg = encodeInfoHash(m_data);
+	if (msg.empty())
+		throw Exception("The torrent file has no info dictionary.");
 	std::string digest;
 	SHA1.Update((const byte*)msg.data(), msg.size());
 	digest.resize(SHA1.DigestSize());
@@ -111,6 +113,10 @@ void Parser::readFile(const std::filesystem::path& path)
 	std::string fileData(fileSize, '\0');
 	fileIn.read(fileData.data(), fileSize);
 	addString(fileData);
+
+	// A complete torrent file is one dictionary with every list and dictionary closed
+	if (m_data.empty() || m_data.front().b_type != BData::Type::Dict || ldcount != 0 || m_state != State::ReadyForData)
+		throw Exception("Not a valid torrent file, or the file is incomplete.");
 }
 
 
@@ -346,7 +352,15 @@ void Parser::ProcessChar(const char& c)
 		}
 		else if (c == ':')
 		{
-			m_state = State::Str;
+			if (std::stoi(temp) == 0)
+			{
+				// "0:" is an empty string, there are no characters to read
+				m_data.push_back(BData("", BData::Type::String));
+				m_state = State::ReadyForData;
+				Reset();
+			}
+			else
+				m_state = State::Str;
 			break;
 		}
 	}
