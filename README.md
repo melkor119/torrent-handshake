@@ -37,6 +37,15 @@ Peers received: 1
 
 (Output for a small test file, not a real Ubuntu image.)
 
+## Dependencies
+
+| Library | Used for |
+|---|---|
+| [libcurl](https://curl.se/libcurl/) | HTTP and HTTPS tracker requests |
+| [Crypto++](https://cryptopp.com/) | SHA-1 for the info hash |
+
+Both are installed by vcpkg from `vcpkg.json`. The program also uses Windows libraries that come with the system: Winsock (`Ws2_32`) for TCP and UDP, and the common dialogs (`Comdlg32`) for opening a torrent and saving the report.
+
 ## Building
 
 Requirements: Windows, Visual Studio 2022 with the C++ CMake tools, and [vcpkg](https://github.com/microsoft/vcpkg).
